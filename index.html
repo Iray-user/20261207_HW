@@ -1,0 +1,3367 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Iray,these days— Curated Living</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/all.min.css" rel="stylesheet" />
+    <link href="css/myall.css" rel="stylesheet" />
+    <style>
+        /* 背景漸層遮罩 */
+        .carousel-mask {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(8, 18, 36, 0.95) 0%,
+                    rgba(8, 18, 36, 0.36) 30%,
+                    rgba(8, 18, 36, 0.18) 65%,
+                    rgba(8, 18, 36, 0.05) 100%);
+        }
+
+        /* Caption 左側垂直置中 */
+        .carousel-caption.banner-caption {
+            position: absolute;
+            top: 50%;
+            left: 12%;
+            right: auto;
+            bottom: auto;
+            transform: translateY(-50%);
+            width: 50%;
+            text-align: left;
+            padding: 30px 0;
+        }
+
+        /* 招生標籤 */
+        .banner-subtitle {
+            display: inline-block;
+            background-color: rgba(255, 193, 7, 0.12);
+            border: 1px solid #ffc107;
+            color: #ffc107;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* 招生主標題 */
+        .banner-title {
+            font-size: clamp(40px, 5vw, 76px);
+            font-weight: 900;
+            line-height: 1.3;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 主標題強調文字 */
+        .banner-title span {
+            color: #ffc107;
+        }
+
+        /* 招生文案 */
+        .banner-description {
+            max-width: 600px;
+            font-size: 20px;
+            line-height: 1.9;
+            letter-spacing: 1px;
+            color: #dce4ef;
+        }
+
+        /* 主要按鈕 */
+        .banner-btn-primary {
+            background-color: #ffc107;
+            color: #081224;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .banner-btn-primary:hover {
+            background-color: #ffda65;
+            color: #081224;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.35);
+        }
+
+        /* 外框按鈕 */
+        .banner-btn-outline {
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .banner-btn-outline:hover {
+            background-color: #ffffff;
+            color: #081224;
+            transform: translateY(-3px);
+        }
+
+        /* RWD 響應式排版 */
+        @media screen and (max-width: 768px) {
+
+            .carousel-caption.banner-caption {
+                left: 12%;
+                width: 76%;
+            }
+
+            .banner-title {
+                font-size: 36px;
+                letter-spacing: 1px;
+            }
+
+            .banner-description {
+                font-size: 16px;
+            }
+
+            .banner-subtitle {
+                font-size: 14px;
+            }
+
+            .carousel-mask {
+                background: rgba(8, 18, 36, 0.78);
+            }
+
+            .banner-btn-primary,
+            .banner-btn-outline {
+                font-size: 16px;
+                padding: 10px 20px;
+            }
+        }
+
+        /* s04 */
+        /* ========================================
+            s04 品牌歷程與教學成果
+            ======================================== */
+
+        #s04 {
+            --about-primary: #081224;
+            --about-secondary: #142b49;
+            --about-accent: #ffc107;
+            --about-white: #ffffff;
+            --about-text: #526071;
+            --about-bg: #f4f6f9;
+
+            background-color: var(--about-bg);
+            overflow: hidden;
+        }
+
+        /* 左側背景圖片 */
+        #s04 .about-image {
+            position: relative;
+            min-height: 650px;
+            background-position: center center;
+            background-size: cover;
+        }
+
+        /* 圖片漸層遮罩 */
+        #s04 .about-image-mask {
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(180deg,
+                    rgba(8, 18, 36, 0.10),
+                    rgba(8, 18, 36, 0.45),
+                    rgba(8, 18, 36, 0.95));
+        }
+
+        /* 圖片上的品牌文字 */
+        #s04 .about-image-content {
+            position: absolute;
+            left: 30px;
+            right: 30px;
+            bottom: 50px;
+
+            color: var(--about-white);
+            text-align: center;
+        }
+
+        #s04 .about-image-content i {
+            color: var(--about-accent);
+        }
+
+        #s04 .about-image-content .display-4 {
+            color: var(--about-accent);
+            letter-spacing: 3px;
+        }
+
+        #s04 .about-image-content .h4 {
+            letter-spacing: 5px;
+            margin-top: 15px;
+        }
+
+        /* 右側品牌介紹區域 */
+        #s04 .about-content {
+            padding: 60px 50px;
+        }
+
+        /* 英文小標題 */
+        #s04 .about-subtitle {
+            display: inline-block;
+
+            background-color: rgba(255, 193, 7, 0.15);
+            border: 1px solid var(--about-accent);
+            color: #997000;
+
+            padding: 8px 20px;
+            border-radius: 30px;
+
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* 品牌主標題 */
+        #s04 .about-title {
+            font-size: clamp(28px, 3vw, 46px);
+            font-weight: 900;
+            line-height: 1.5;
+            letter-spacing: 2px;
+
+            color: var(--about-primary);
+        }
+
+        /* 主標題強調文字 */
+        #s04 .about-title span {
+            color: #b58b20;
+        }
+
+        /* 品牌介紹文案 */
+        #s04 .about-description {
+            font-size: 17px;
+            line-height: 1.9;
+            letter-spacing: 1px;
+
+            color: var(--about-text);
+        }
+
+        #s04 .about-description p {
+            margin-bottom: 12px;
+        }
+
+        /* ========================================
+   教學成果數據卡片
+======================================== */
+
+        #s04 .achievement-item {
+            position: relative;
+
+            height: 100%;
+            padding: 25px 10px;
+
+            background-color: var(--about-white);
+            border: 1px solid rgba(8, 18, 36, 0.08);
+            border-bottom: 4px solid var(--about-accent);
+            border-radius: 10px;
+
+            text-align: center;
+
+            box-shadow: 0 5px 20px rgba(8, 18, 36, 0.06);
+
+            transition: 0.3s;
+        }
+
+        /* 成果卡片 Hover 效果 */
+        #s04 .achievement-item:hover {
+            transform: translateY(-8px);
+
+            background-color: var(--about-primary);
+
+            box-shadow: 0 10px 25px rgba(8, 18, 36, 0.20);
+        }
+
+        /* 成果圖示 */
+        #s04 .achievement-icon {
+            font-size: 32px;
+            color: #b58b20;
+            margin-bottom: 15px;
+
+            transition: 0.3s;
+        }
+
+        /* 成果標題 */
+        #s04 .achievement-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--about-text);
+
+            margin-bottom: 8px;
+
+            transition: 0.3s;
+        }
+
+        /* 成果數字 */
+        #s04 .achievement-number {
+            font-size: clamp(30px, 3vw, 48px);
+            font-weight: 900;
+            line-height: 1.2;
+
+            color: var(--about-primary);
+
+            transition: 0.3s;
+        }
+
+        /* 數字單位 */
+        #s04 .achievement-unit {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Hover 文字配色 */
+        #s04 .achievement-item:hover .achievement-icon,
+        #s04 .achievement-item:hover .achievement-number {
+            color: var(--about-accent);
+        }
+
+        #s04 .achievement-item:hover .achievement-title {
+            color: var(--about-white);
+        }
+
+        /* ========================================
+            RWD 響應式排版
+            ======================================== */
+
+        /* 平板 */
+        @media screen and (max-width: 991px) {
+
+            #s04 .about-content {
+                padding: 40px 25px;
+            }
+
+            #s04 .about-description {
+                font-size: 16px;
+            }
+
+        }
+
+        /* 手機 */
+        @media screen and (max-width: 767px) {
+
+            #s04 .about-image {
+                min-height: 350px;
+            }
+
+            #s04 .about-image-content {
+                bottom: 30px;
+            }
+
+            #s04 .about-content {
+                padding: 40px 20px;
+            }
+
+            #s04 .about-title {
+                font-size: 28px;
+                letter-spacing: 1px;
+            }
+
+            #s04 .about-description {
+                font-size: 15px;
+            }
+
+            #s04 .about-subtitle {
+                font-size: 13px;
+            }
+
+            #s04 .achievement-title {
+                font-size: 14px;
+            }
+
+            #s04 .achievement-number {
+                font-size: 36px;
+            }
+
+        }
+
+
+        /* ==============================
+   s06 經營理念
+   Orange & White Style
+================================= */
+
+        #s06 {
+            position: relative;
+            background-color: #fff;
+            overflow: hidden;
+            color: #333;
+        }
+
+        /* 左側背景圖片 */
+        #s06 .s06-image {
+            left: 0;
+            width: 41.666667%;
+            background-image: url("img/06_lifestyle_sunlit-textures.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 圖片橘色漸層遮罩 */
+        #s06 .s06-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                    rgba(242, 140, 40, 0.12),
+                    rgba(255, 255, 255, 0.05));
+        }
+
+        /* 右側內容 */
+        #s06 .s06-content {
+            position: relative;
+            z-index: 2;
+            padding-left: 45px;
+            padding-right: 30px;
+        }
+
+        /* 英文小標 */
+        #s06 .s06-subtitle {
+            display: inline-block;
+            color: #F28C28;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        /* 中文主標題 */
+        #s06 .s06-title {
+            color: #333;
+            font-size: 36px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        /* 標題裝飾線 */
+        #s06 .s06-line {
+            width: 65px;
+            height: 4px;
+            background: linear-gradient(to right,
+                    #F28C28,
+                    #FFC078);
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+
+        /* 經營理念內文 */
+        #s06 .s06-description {
+            font-size: 16px;
+            line-height: 2.1;
+            color: #666;
+            text-align: justify;
+            margin-top: 30px;
+        }
+
+        /* 查看更多按鈕 */
+        #s06 .s06-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            padding: 12px 28px;
+            color: #fff;
+            background-color: #F28C28;
+            border: 2px solid #F28C28;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        #s06 .s06-btn span {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        #s06 .s06-btn:hover {
+            background-color: #E87524;
+            border-color: #E87524;
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(242, 140, 40, 0.25);
+            transform: translateY(-3px);
+        }
+
+        #s06 .s06-btn:hover span {
+            transform: translateX(5px);
+        }
+
+        /* 企業精神卡片 */
+        #s06 .s06-card {
+            position: relative;
+            padding: 30px 25px;
+            background-color: #FFF7EF;
+            border-radius: 15px;
+            border-bottom: 4px solid #F28C28;
+            transition: all 0.3s ease;
+        }
+
+        /* 卡片 Hover */
+        #s06 .s06-card:hover {
+            transform: translateY(-8px);
+            background-color: #FFF0E0;
+            box-shadow: 0 10px 25px rgba(180, 100, 30, 0.12);
+        }
+
+        /* 卡片編號 */
+        #s06 .s06-card-number {
+            color: rgba(242, 140, 40, 0.25);
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 18px;
+        }
+
+        /* 卡片標題 */
+        #s06 .s06-card-title {
+            color: #E87524;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        /* 卡片內文 */
+        #s06 .s06-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.9;
+            text-align: justify;
+            margin-bottom: 0;
+        }
+
+        /* 平板尺寸 */
+        @media (max-width: 991px) {
+
+            #s06 .s06-content {
+                padding-left: 30px;
+                padding-right: 20px;
+            }
+
+            #s06 .s06-title {
+                font-size: 30px;
+            }
+
+            #s06 .s06-description {
+                font-size: 15px;
+            }
+
+        }
+
+        /* 手機尺寸 */
+        @media (max-width: 767px) {
+
+            #s06 {
+                padding: 0 0 30px;
+            }
+
+            #s06 .s06-content {
+                padding: 45px 20px !important;
+            }
+
+            #s06 .s06-title {
+                font-size: 28px;
+            }
+
+            #s06 .s06-description {
+                font-size: 15px;
+                line-height: 2;
+            }
+
+            #s06 .s06-card {
+                padding: 25px 22px;
+            }
+
+            #s06 .s06-card-title {
+                font-size: 19px;
+            }
+
+        }
+
+
+        /* ========================================
+   s07 專業師資與團隊介紹
+======================================== */
+
+        #s07 {
+            --team-primary: #081224;
+            --team-secondary: #183B63;
+            --team-accent: #F28C28;
+            --team-white: #ffffff;
+            --team-text: #526071;
+            --team-bg: #F4F6F9;
+
+            background-color: var(--team-bg);
+            padding: 80px 0;
+            overflow: hidden;
+        }
+
+        /* ========================================
+   區塊標題
+======================================== */
+
+        /* 英文小標題 */
+        #s07 .s07-subtitle {
+            color: var(--team-accent);
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        /* 中文主標題 */
+        #s07 .s07-title {
+            color: var(--team-primary);
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        /* 標題裝飾線 */
+        #s07 .s07-line {
+            width: 65px;
+            height: 4px;
+            background: linear-gradient(to right,
+                    #F28C28,
+                    #FFC078);
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+
+        /* 區塊介紹文字 */
+        #s07 .s07-description {
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--team-text);
+            font-size: 17px;
+            line-height: 1.9;
+            letter-spacing: 1px;
+        }
+
+        /* ========================================
+   團隊成員卡片
+======================================== */
+
+        #s07 .s07-card {
+            display: flex;
+            align-items: stretch;
+
+            height: 100%;
+            padding: 18px;
+
+            background-color: var(--team-white);
+            border: 1px solid rgba(8, 18, 36, 0.08);
+            border-radius: 16px;
+            border-bottom: 4px solid var(--team-accent);
+
+            box-shadow: 0 5px 20px rgba(8, 18, 36, 0.06);
+
+            transition: all 0.35s ease;
+        }
+
+        /* 卡片 Hover 效果 */
+        #s07 .s07-card:hover {
+            transform: translateY(-8px);
+
+            border-color: var(--team-accent);
+
+            box-shadow: 0 15px 35px rgba(8, 18, 36, 0.14);
+        }
+
+        /* ========================================
+   左側人物圖片
+======================================== */
+
+        #s07 .s07-image {
+            position: relative;
+
+            flex: 0 0 38%;
+            min-width: 0;
+            min-height: 260px;
+
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        /* 人物照片 */
+        #s07 .s07-photo {
+            position: absolute;
+            inset: 0;
+
+            background-size: cover;
+            background-position: center;
+
+            transition: transform 0.5s ease;
+        }
+
+        /* 人物圖片漸層遮罩 */
+        #s07 .s07-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(180deg,
+                    rgba(8, 18, 36, 0) 45%,
+                    rgba(8, 18, 36, 0.8) 100%);
+
+            pointer-events: none;
+        }
+
+        /* 人物照片 Hover 放大 */
+        #s07 .s07-card:hover .s07-photo {
+            transform: scale(1.08);
+        }
+
+        /* 圖片下方英文標籤 */
+        #s07 .s07-image-label {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 18px;
+            z-index: 2;
+
+            color: var(--team-white);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+
+            overflow-wrap: anywhere;
+        }
+
+        /* ========================================
+   右側人物介紹
+======================================== */
+
+        #s07 .s07-content {
+            flex: 1;
+            min-width: 0;
+            padding: 15px 8px 15px 22px;
+        }
+
+        /* 英文職稱 */
+        #s07 .s07-role {
+            color: #B96A16;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+
+            margin-bottom: 10px;
+        }
+
+        /* 中文職稱 */
+        #s07 .s07-name {
+            color: var(--team-primary);
+            font-size: clamp(21px, 2vw, 26px);
+            font-weight: 900;
+            letter-spacing: 1px;
+
+            margin-bottom: 12px;
+        }
+
+        /* 卡片標題裝飾線 */
+        #s07 .s07-card-line {
+            width: 35px;
+            height: 3px;
+            background-color: var(--team-accent);
+            border-radius: 5px;
+
+            margin-bottom: 15px;
+
+            transition: width 0.3s ease;
+        }
+
+        /* Hover 裝飾線延伸 */
+        #s07 .s07-card:hover .s07-card-line {
+            width: 70px;
+        }
+
+        /* 人物介紹文字 */
+        #s07 .s07-intro {
+            color: var(--team-text);
+            font-size: 15px;
+            line-height: 1.8;
+
+            margin-bottom: 18px;
+        }
+
+        /* ========================================
+   專業能力條列
+======================================== */
+
+        #s07 .s07-skills {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #s07 .s07-skills li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+
+            color: var(--team-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.7;
+
+            margin-bottom: 8px;
+        }
+
+        /* 條列式圖示 */
+        #s07 .s07-skills li i {
+            flex-shrink: 0;
+            color: var(--team-accent);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        #s07 .s07-skills li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ========================================
+   RWD 響應式排版
+======================================== */
+
+        /* 平板尺寸 */
+        @media screen and (max-width: 991px) {
+
+            #s07 {
+                padding: 60px 0;
+            }
+
+            #s07 .s07-image {
+                flex: 0 0 35%;
+            }
+
+            #s07 .s07-content {
+                padding: 20px 25px;
+            }
+
+            #s07 .s07-name {
+                font-size: 26px;
+            }
+        }
+
+        /* 手機尺寸 */
+        @media screen and (max-width: 575px) {
+
+            #s07 {
+                padding: 45px 0;
+            }
+
+            #s07 .s07-subtitle {
+                font-size: 12px;
+                letter-spacing: 2px;
+            }
+
+            #s07 .s07-title {
+                font-size: 28px;
+                letter-spacing: 2px;
+            }
+
+            #s07 .s07-description {
+                font-size: 15px;
+                padding: 0 10px;
+            }
+
+            #s07 .s07-card {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            #s07 .s07-image {
+                flex: none;
+                width: 100%;
+                height: 280px;
+                min-height: 0;
+            }
+
+            #s07 .s07-content {
+                padding: 25px 12px 15px;
+            }
+
+            #s07 .s07-name {
+                font-size: 24px;
+            }
+
+            #s07 .s07-image-label {
+                font-size: 14px;
+            }
+
+            #s07 .s07-skills li {
+                font-size: 15px;
+            }
+        }
+
+        /* 尊重使用者減少動畫的系統設定 */
+        @media (prefers-reduced-motion: reduce) {
+
+            #s07 .s07-card,
+            #s07 .s07-photo,
+            #s07 .s07-card-line {
+                transition: none;
+            }
+
+            #s07 .s07-card:hover,
+            #s07 .s07-card:hover .s07-photo {
+                transform: none;
+            }
+        }
+
+
+        /* ========================================
+   s08 課程方案介紹
+======================================== */
+
+        #s08 {
+            --course-primary: #081224;
+            --course-secondary: #183B63;
+            --course-accent: #F28C28;
+            --course-text: #526071;
+            --course-white: #ffffff;
+            --course-light: #FFF7EF;
+
+            position: relative;
+            background-color: var(--course-white);
+            overflow: hidden;
+        }
+
+        /* ========================================
+   左側空間提案
+======================================== */
+
+        #s08 .s08-content {
+            position: relative;
+            z-index: 2;
+
+            padding-top: 70px;
+            padding-bottom: 70px;
+            padding-right: 50px;
+        }
+
+        /* 英文小標題 */
+        #s08 .s08-subtitle {
+            color: #B96A16;
+
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 4px;
+
+            margin-bottom: 12px;
+        }
+
+        /* 中文主標題 */
+        #s08 .s08-title {
+            color: var(--course-primary);
+
+            font-size: clamp(28px, 3vw, 42px);
+            font-weight: 900;
+            letter-spacing: 3px;
+            line-height: 1.5;
+
+            margin-bottom: 18px;
+        }
+
+        /* 標題裝飾線 */
+        #s08 .s08-line {
+            width: 65px;
+            height: 4px;
+
+            background: linear-gradient(to right,
+                    #F28C28,
+                    #FFC078);
+
+            border-radius: 10px;
+        }
+
+        /* 課程介紹文字 */
+        #s08 .s08-description {
+            color: var(--course-text);
+
+            font-size: 16px;
+            line-height: 2;
+            letter-spacing: 1px;
+
+            margin-bottom: 25px;
+        }
+
+        /* ========================================
+   課程特色標籤
+======================================== */
+
+        #s08 .s08-tag {
+            display: inline-flex;
+            align-items: center;
+
+            background-color: var(--course-light);
+            color: #B96A16;
+
+            border: 1px solid rgba(242, 140, 40, 0.3);
+            border-radius: 30px;
+
+            padding: 7px 15px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: all 0.3s ease;
+        }
+
+        #s08 .s08-tag:hover {
+            background-color: var(--course-accent);
+            color: var(--course-primary);
+
+            transform: translateY(-3px);
+        }
+
+        /* ========================================
+   課程名稱
+======================================== */
+
+        #s08 .s08-program-name {
+            background: linear-gradient(135deg,
+                    #081224,
+                    #183B63);
+
+            color: var(--course-white);
+
+            padding: 18px 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--course-accent);
+
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+
+            margin-bottom: 25px;
+        }
+
+        #s08 .s08-program-name i {
+            color: var(--course-accent);
+        }
+
+        /* ========================================
+   課程描述清單
+======================================== */
+
+        #s08 .s08-details {
+            margin-bottom: 25px;
+        }
+
+        /* 描述清單標題 */
+        #s08 .s08-details>dt {
+            color: var(--course-secondary);
+
+            font-size: 15px;
+            font-weight: 800;
+
+            padding-top: 15px;
+            padding-bottom: 15px;
+
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        /* 標題圖示 */
+        #s08 .s08-details>dt i {
+            width: 20px;
+
+            color: var(--course-accent);
+            text-align: center;
+
+            margin-right: 4px;
+        }
+
+        /* 描述清單內容 */
+        #s08 .s08-details>dd {
+            color: var(--course-text);
+
+            font-size: 15px;
+            line-height: 1.9;
+
+            padding-top: 15px;
+            padding-bottom: 15px;
+
+            margin-bottom: 0;
+
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        /* ========================================
+   課程內容條列
+======================================== */
+
+        #s08 .s08-course-list {
+            list-style: none;
+
+            padding: 0;
+            margin: 0;
+        }
+
+        #s08 .s08-course-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+
+            margin-bottom: 8px;
+        }
+
+        #s08 .s08-course-list li i {
+            flex-shrink: 0;
+
+            color: var(--course-accent);
+            font-size: 14px;
+
+            margin-top: 7px;
+        }
+
+        #s08 .s08-course-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 課程時數 */
+        #s08 .s08-hours {
+            color: #B96A16;
+
+            font-size: 26px;
+            font-weight: 900;
+
+            margin-right: 5px;
+        }
+
+        /* ========================================
+   巢狀描述清單
+======================================== */
+
+        #s08 .s08-nested-list {
+            background-color: #F4F6F9;
+
+            border-radius: 8px;
+
+            padding: 15px 8px;
+            margin: 0;
+        }
+
+        #s08 .s08-nested-list dt {
+            color: var(--course-secondary);
+
+            font-size: 14px;
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+        #s08 .s08-nested-list dd {
+            color: var(--course-text);
+
+            font-size: 14px;
+
+            margin-bottom: 8px;
+        }
+
+        #s08 .s08-nested-list dt:last-of-type,
+        #s08 .s08-nested-list dd:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* ========================================
+   課程價格卡片
+======================================== */
+
+        #s08 .s08-price-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+
+            background-color: var(--course-light);
+
+            padding: 25px;
+
+            border: 1px solid rgba(242, 140, 40, 0.25);
+            border-left: 5px solid var(--course-accent);
+            border-radius: 12px;
+        }
+
+        /* 方案名稱 */
+        #s08 .s08-price-label {
+            color: var(--course-secondary);
+
+            font-size: 16px;
+            font-weight: 800;
+
+            margin-bottom: 5px;
+        }
+
+        /* 原始價格 */
+        #s08 .s08-original-price {
+            color: #777777;
+
+            font-size: 14px;
+            text-decoration: line-through;
+        }
+
+        /* 優惠價格 */
+        #s08 .s08-price {
+            color: #B96A16;
+
+            font-size: clamp(36px, 4vw, 48px);
+            font-weight: 900;
+            line-height: 1.5;
+        }
+
+        #s08 .s08-price span {
+            font-size: 18px;
+        }
+
+        #s08 .s08-price small {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* 價格補充說明 */
+        #s08 .s08-price-note {
+            color: var(--course-text);
+            font-size: 12px;
+        }
+
+        /* ========================================
+   招生按鈕
+======================================== */
+
+        #s08 .s08-action {
+            text-align: center;
+        }
+
+        #s08 .s08-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            background-color: var(--course-accent);
+            color: var(--course-primary);
+
+            border: 2px solid var(--course-accent);
+            border-radius: 30px;
+
+            padding: 13px 22px;
+
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+
+            transition: all 0.3s ease;
+        }
+
+        #s08 .s08-btn:hover {
+            background-color: var(--course-primary);
+            border-color: var(--course-primary);
+            color: var(--course-white);
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 20px rgba(8, 18, 36, 0.2);
+        }
+
+        #s08 .s08-btn .fa-arrow-right {
+            transition: transform 0.3s ease;
+        }
+
+        #s08 .s08-btn:hover .fa-arrow-right {
+            transform: translateX(4px);
+        }
+
+        #s08 .s08-action-note {
+            color: var(--course-text);
+
+            font-size: 12px;
+            letter-spacing: 1px;
+
+            margin-top: 10px;
+        }
+
+        /* ========================================
+   右側形象圖片
+======================================== */
+
+        #s08 .s08-image {
+            position: absolute;
+
+            top: 0;
+            right: 0;
+            bottom: 0;
+
+            width: 41.666667%;
+
+            background-size: cover;
+            background-position: center center;
+        }
+
+        /* 圖片漸層遮罩 */
+        #s08 .s08-image-mask {
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(180deg,
+                    rgba(8, 18, 36, 0.15) 0%,
+                    rgba(8, 18, 36, 0.45) 40%,
+                    rgba(8, 18, 36, 0.95) 100%);
+        }
+
+        /* 圖片上的招生文案 */
+        #s08 .s08-image-content {
+            position: absolute;
+
+            left: 30px;
+            right: 30px;
+            bottom: 80px;
+
+            z-index: 1;
+
+            color: var(--course-white);
+            text-align: center;
+        }
+
+        #s08 .s08-image-content>i {
+            color: var(--course-accent);
+        }
+
+        /* 圖片英文標題 */
+        #s08 .s08-image-subtitle {
+            color: #FFC078;
+
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 3px;
+
+            margin-bottom: 20px;
+        }
+
+        /* 圖片中文標題 */
+        #s08 .s08-image-title {
+            font-size: clamp(30px, 3vw, 48px);
+            font-weight: 900;
+            line-height: 1.5;
+            letter-spacing: 4px;
+
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 圖片標題裝飾線 */
+        #s08 .s08-image-line {
+            width: 60px;
+            height: 4px;
+
+            background-color: var(--course-accent);
+
+            border-radius: 10px;
+
+            margin: 25px auto;
+        }
+
+        /* 圖片補充文案 */
+        #s08 .s08-image-content p {
+            color: #e1e7ef;
+
+            font-size: 16px;
+            line-height: 1.9;
+            letter-spacing: 1px;
+
+            margin-bottom: 0;
+        }
+
+        /* ========================================
+   RWD 響應式排版
+======================================== */
+
+        /* 平板尺寸 */
+        @media screen and (max-width: 991px) {
+
+            #s08 .s08-content {
+                padding-top: 50px;
+                padding-bottom: 50px;
+                padding-right: 25px;
+            }
+
+            #s08 .s08-details>dt,
+            #s08 .s08-details>dd {
+                font-size: 14px;
+            }
+
+            #s08 .s08-price-box {
+                padding: 20px;
+            }
+
+            #s08 .s08-action {
+                width: 100%;
+            }
+
+            #s08 .s08-btn {
+                width: 100%;
+            }
+
+            #s08 .s08-image-content {
+                left: 15px;
+                right: 15px;
+                bottom: 50px;
+            }
+
+            #s08 .s08-image-title {
+                font-size: 32px;
+            }
+        }
+
+        /* 手機尺寸 */
+        @media screen and (max-width: 767px) {
+
+            #s08 {
+                display: flex;
+                flex-direction: column;
+            }
+
+            #s08 .container {
+                order: 1;
+            }
+
+            #s08 .s08-content {
+                padding: 45px 20px;
+            }
+
+            #s08 .s08-heading {
+                text-align: center;
+            }
+
+            #s08 .s08-subtitle {
+                font-size: 12px;
+                letter-spacing: 2px;
+            }
+
+            #s08 .s08-title {
+                font-size: 28px;
+                letter-spacing: 1px;
+            }
+
+            #s08 .s08-line {
+                margin: 0 auto;
+            }
+
+            #s08 .s08-description {
+                font-size: 15px;
+            }
+
+            #s08 .s08-program-name {
+                font-size: 18px;
+            }
+
+            #s08 .s08-image {
+                position: relative;
+
+                order: 2;
+
+                width: 100%;
+                height: 400px;
+            }
+
+            #s08 .s08-image-content {
+                bottom: 35px;
+            }
+
+            #s08 .s08-image-title {
+                font-size: 30px;
+                letter-spacing: 2px;
+            }
+
+            #s08 .s08-image-subtitle {
+                font-size: 11px;
+                letter-spacing: 2px;
+            }
+
+            #s08 .s08-image-content p {
+                font-size: 14px;
+            }
+
+            #s08 .s08-price-box {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+
+        /* 小尺寸手機 */
+        @media screen and (max-width: 575px) {
+
+            #s08 .s08-details>dt {
+                border-bottom: none;
+
+                padding-top: 15px;
+                padding-bottom: 0;
+
+                font-size: 16px;
+            }
+
+            #s08 .s08-details>dd {
+                padding-top: 8px;
+                padding-bottom: 15px;
+            }
+
+            #s08 .s08-nested-list dt {
+                margin-bottom: 2px;
+            }
+
+            #s08 .s08-nested-list dd {
+                margin-bottom: 12px;
+            }
+
+            #s08 .s08-price {
+                font-size: 40px;
+            }
+        }
+
+        /* 減少動畫設定 */
+        @media (prefers-reduced-motion: reduce) {
+
+            #s08 .s08-tag,
+            #s08 .s08-btn,
+            #s08 .s08-btn .fa-arrow-right {
+                transition: none;
+            }
+
+            #s08 .s08-tag:hover,
+            #s08 .s08-btn:hover,
+            #s08 .s08-btn:hover .fa-arrow-right {
+                transform: none;
+            }
+        }
+
+        :root {
+            --days-bg: #f5f3ee;
+            --days-paper: #fbfaf7;
+            --days-ink: #292a28;
+            --days-muted: #85847e;
+            --days-line: #dedbd3;
+            --days-accent: #a7a18f;
+            --days-accent-light: #e9e5dc;
+        }
+
+        body {
+            background: var(--days-bg);
+            color: var(--days-ink);
+            font-family: "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            letter-spacing: .04em;
+        }
+
+        .container {
+            max-width: 1320px;
+        }
+
+        #s01 {
+            background: var(--days-bg) !important;
+            border-bottom: 1px solid var(--days-line);
+        }
+
+        #s01 i {
+            color: var(--days-muted) !important;
+            margin-left: 12px;
+            transition: color .2s ease;
+        }
+
+        #s01 i:hover {
+            color: var(--days-ink) !important;
+        }
+
+        #s02,
+        #s02 .navbar {
+            background: var(--days-paper) !important;
+        }
+
+        #s02 {
+            border-bottom: 1px solid var(--days-line);
+        }
+
+        #s02 .navbar {
+            padding: 18px 0;
+        }
+
+        #s02 .navbar-brand {
+            color: var(--days-ink) !important;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            letter-spacing: .13em;
+        }
+
+        #s02 .navbar-brand i {
+            display: none;
+        }
+
+        #s02 .navbar-brand::after {
+            content: "IRAY, THESE DAYS";
+        }
+
+        #s02 .navbar-toggler {
+            border-color: var(--days-line);
+        }
+
+        #s02 .navbar-toggler-icon {
+            filter: grayscale(1);
+        }
+
+        #s02 .nav-link {
+            color: var(--days-ink) !important;
+            font-size: 11px;
+            letter-spacing: .12em;
+            padding-left: 14px;
+            padding-right: 14px;
+        }
+
+        #s02 .nav-link i {
+            color: var(--days-accent) !important;
+        }
+
+        #s02 .btn,
+        .modal .btn-primary,
+        .modal .btn-secondary {
+            background: var(--days-ink) !important;
+            border-color: var(--days-ink) !important;
+            border-radius: 0;
+            color: var(--days-paper) !important;
+            font-size: 12px;
+            letter-spacing: .08em;
+            padding: 10px 18px;
+        }
+
+        #s02 .btn:hover,
+        .modal .btn-primary:hover,
+        .modal .btn-secondary:hover {
+            background: var(--days-accent) !important;
+            border-color: var(--days-accent) !important;
+        }
+
+        .modal-content {
+            border: 1px solid var(--days-line);
+            border-radius: 0;
+            background: var(--days-paper);
+            color: var(--days-ink);
+        }
+
+        .modal-header.text-bg-warning,
+        .modal-header.text-bg-success {
+            background: var(--days-accent-light) !important;
+            color: var(--days-ink) !important;
+        }
+
+        #s03 .carousel-item {
+            min-height: 580px;
+            background-position: center;
+        }
+
+        #s03 .carousel-item:first-child {
+            background-image: url("img/01_banner_living-room.jpg") !important;
+        }
+
+        #s03 .carousel-item:nth-child(2) {
+            background-image: url("img/05_lifestyle_side-table.jpg") !important;
+        }
+
+        #s03 .carousel-item:nth-child(3) {
+            background-image: url("img/06_lifestyle_sunlit-textures.jpg") !important;
+        }
+
+        #s03 .carousel-mask {
+            background: linear-gradient(90deg,
+                    rgba(33, 32, 29, .72) 0%,
+                    rgba(33, 32, 29, .38) 46%,
+                    rgba(33, 32, 29, .05) 100%);
+        }
+
+        #s03 .banner-subtitle {
+            background: rgba(251, 250, 247, .16);
+            border: 1px solid rgba(251, 250, 247, .72);
+            border-radius: 0;
+            color: var(--days-paper);
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: .18em;
+        }
+
+        #s03 .banner-title {
+            font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+            font-weight: 400;
+            letter-spacing: .08em;
+        }
+
+        #s03 .banner-title span {
+            color: #e9e5dc;
+        }
+
+        #s03 .banner-description {
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: .08em;
+        }
+
+        #s03 .banner-btn-primary,
+        #s03 .banner-btn-outline {
+            border-radius: 0;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: .08em;
+        }
+
+        #s03 .banner-btn-primary {
+            background: var(--days-paper);
+            border: 1px solid var(--days-paper);
+            color: var(--days-ink);
+        }
+
+        #s03 .banner-btn-primary:hover {
+            background: var(--days-accent-light);
+            border-color: var(--days-accent-light);
+            color: var(--days-ink);
+            box-shadow: none;
+        }
+
+        #s03 .banner-btn-outline {
+            border-color: rgba(251, 250, 247, .8);
+        }
+
+        #s03 .banner-btn-outline:hover {
+            background: var(--days-paper);
+            color: var(--days-ink);
+        }
+
+        #s04 {
+            --about-primary: var(--days-ink);
+            --about-secondary: #55554f;
+            --about-accent: var(--days-accent);
+            --about-text: #68675f;
+            --about-bg: var(--days-paper);
+        }
+
+        #s04 .about-image {
+            background-image: url("img/06_lifestyle_sunlit-textures.jpg") !important;
+        }
+
+        #s04 .about-image-mask {
+            background: linear-gradient(180deg, rgba(33, 32, 29, .06), rgba(33, 32, 29, .62));
+        }
+
+        #s04 .about-image-content .display-4,
+        #s04 .about-image-content i,
+        #s04 .about-image-content .h4 {
+            color: var(--days-paper);
+        }
+
+        #s04 .about-content {
+            padding: 64px clamp(24px, 5vw, 72px);
+        }
+
+        #s04 .about-subtitle,
+        #s07 .s07-subtitle,
+        #s08 .s08-subtitle {
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            color: var(--days-muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: .18em;
+            padding: 0;
+        }
+
+        #s04 .about-title,
+        #s07 .s07-title,
+        #s08 .s08-title {
+            color: var(--days-ink);
+            font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+            font-weight: 400;
+            letter-spacing: .08em;
+        }
+
+        #s04 .about-title span {
+            color: var(--days-accent);
+        }
+
+        #s04 .achievement-item {
+            background: var(--days-bg);
+            border: 1px solid var(--days-line);
+            border-bottom: 1px solid var(--days-line);
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        #s04 .achievement-item:hover {
+            background: var(--days-accent-light);
+            box-shadow: none;
+        }
+
+        #s04 .achievement-icon,
+        #s04 .achievement-number {
+            color: var(--days-accent);
+        }
+
+        #s04 .achievement-item:hover .achievement-icon,
+        #s04 .achievement-item:hover .achievement-number {
+            color: var(--days-ink);
+        }
+
+        #s05 {
+            background: var(--days-bg) !important;
+            color: var(--days-ink);
+        }
+
+        #s05 .text-primary,
+        #s05 .text-secondary,
+        #s05 [style*="color"] {
+            color: var(--days-muted) !important;
+        }
+
+        #s05 h2,
+        #s05 .h2 {
+            color: var(--days-ink) !important;
+            font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+            font-weight: 400 !important;
+        }
+
+        #s05 .rounded-4 {
+            background: var(--days-paper) !important;
+            border: 1px solid var(--days-line);
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+
+        #s05 .fa-4x {
+            color: var(--days-accent) !important;
+        }
+
+        #s06 {
+            background: var(--days-paper);
+            color: var(--days-ink);
+        }
+
+        #s06 .s06-image {
+            background-image: url("img/02_product_sofa-textiles.jpg") !important;
+        }
+
+        #s06 .s06-image::after {
+            background: linear-gradient(135deg, rgba(41, 42, 40, .05), rgba(41, 42, 40, .18));
+        }
+
+        #s06 .s06-subtitle,
+        #s06 .s06-card-number,
+        #s06 .s06-card-title {
+            color: var(--days-muted);
+        }
+
+        #s06 .s06-title {
+            color: var(--days-ink);
+            font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+            font-weight: 400 !important;
+        }
+
+        #s06 .s06-line,
+        #s07 .s07-line,
+        #s07 .s07-card-line,
+        #s08 .s08-line {
+            background: var(--days-accent);
+            border-radius: 0;
+            height: 1px;
+        }
+
+        #s06 .s06-description,
+        #s06 .s06-card p {
+            color: #68675f;
+            font-weight: 300;
+        }
+
+        #s06 .s06-btn {
+            background: var(--days-ink);
+            border: 1px solid var(--days-ink);
+            border-radius: 0;
+            color: var(--days-paper);
+            font-weight: 400;
+        }
+
+        #s06 .s06-btn:hover {
+            background: var(--days-accent);
+            border-color: var(--days-accent);
+            box-shadow: none;
+        }
+
+        #s06 .s06-card {
+            background: var(--days-bg);
+            border: 1px solid var(--days-line);
+            border-bottom: 1px solid var(--days-line);
+            border-radius: 0;
+        }
+
+        #s06 .s06-card:hover {
+            background: var(--days-accent-light);
+            box-shadow: none;
+        }
+
+        #s07 {
+            --team-primary: var(--days-ink);
+            --team-secondary: #55554f;
+            --team-accent: var(--days-accent);
+            --team-text: #68675f;
+            --team-bg: var(--days-bg);
+        }
+
+        #s07 .s07-card {
+            background: var(--days-paper);
+            border: 1px solid var(--days-line);
+            border-bottom: 1px solid var(--days-line);
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        #s07 .s07-card:hover {
+            border-color: var(--days-accent);
+            box-shadow: 0 12px 28px rgba(41, 42, 40, .08);
+        }
+
+        #s07 .s07-photo {
+            filter: saturate(.72);
+        }
+
+        #s07 .row>.col-lg-6:nth-child(1) .s07-photo {
+            background-image: url("img/04_product_paper-pendant.jpg") !important;
+        }
+
+        #s07 .row>.col-lg-6:nth-child(2) .s07-photo {
+            background-image: url("img/02_product_sofa-textiles.jpg") !important;
+        }
+
+        #s07 .row>.col-lg-6:nth-child(3) .s07-photo {
+            background-image: url("img/05_lifestyle_side-table.jpg") !important;
+        }
+
+        #s07 .row>.col-lg-6:nth-child(4) .s07-photo {
+            background-image: url("img/03_product_vase-styling.jpg") !important;
+        }
+
+        #s07 .s07-image {
+            border-radius: 0;
+        }
+
+        #s07 .s07-image::after {
+            background: linear-gradient(180deg, transparent 48%, rgba(41, 42, 40, .6));
+        }
+
+        #s07 .s07-role {
+            color: var(--days-muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 400;
+            letter-spacing: .12em;
+        }
+
+        #s07 .s07-name {
+            font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+            font-weight: 400;
+        }
+
+        #s08 {
+            --course-primary: var(--days-ink);
+            --course-secondary: #55554f;
+            --course-accent: var(--days-accent);
+            --course-text: #68675f;
+            --course-white: var(--days-paper);
+            --course-light: var(--days-bg);
+            background: var(--days-paper);
+        }
+
+        #s08 .s08-subtitle,
+        #s08 .s08-details>dt,
+        #s08 .s08-details>dt i,
+        #s08 .s08-hours,
+        #s08 .s08-price,
+        #s08 .s08-price-label {
+            color: var(--days-accent);
+        }
+
+        #s08 .s08-title {
+            font-weight: 400;
+        }
+
+        #s08 .s08-program-name {
+            background: var(--days-accent-light);
+            border-left: 2px solid var(--days-accent);
+            border-radius: 0;
+            color: var(--days-ink);
+            font-weight: 400;
+        }
+
+        #s08 .s08-program-name i,
+        #s08 .s08-course-list li i {
+            color: var(--days-accent);
+        }
+
+        #s08 .s08-details>dt,
+        #s08 .s08-details>dd {
+            border-color: var(--days-line);
+        }
+
+        #s08 .s08-tag {
+            background: var(--days-bg);
+            border: 1px solid var(--days-line);
+            border-radius: 0;
+            color: var(--days-muted);
+            font-weight: 400;
+        }
+
+        #s08 .s08-tag:hover {
+            background: var(--days-accent-light);
+            color: var(--days-ink);
+        }
+
+        #s08 .s08-nested-list,
+        #s08 .s08-price-box {
+            background: var(--days-bg);
+            border: 1px solid var(--days-line);
+            border-radius: 0;
+        }
+
+        #s08 .s08-price-box {
+            border-left: 2px solid var(--days-accent);
+        }
+
+        #s08 .s08-btn {
+            background: var(--days-ink);
+            border: 1px solid var(--days-ink);
+            border-radius: 0;
+            color: var(--days-paper);
+            font-weight: 400;
+        }
+
+        #s08 .s08-btn:hover {
+            background: var(--days-accent);
+            border-color: var(--days-accent);
+            color: var(--days-paper);
+            box-shadow: none;
+        }
+
+        #s08 .s08-image {
+            background-image: url("img/03_product_vase-styling.jpg") !important;
+        }
+
+        #s08 .s08-image-mask {
+            background: linear-gradient(180deg, rgba(41, 42, 40, .04), rgba(41, 42, 40, .68));
+        }
+
+        #s08 .s08-image-content>i,
+        #s08 .s08-image-subtitle {
+            color: var(--days-accent-light);
+        }
+
+        #s08 .s08-image-title {
+            font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+            font-weight: 400;
+        }
+
+        #s08 .s08-image-line {
+            background: var(--days-accent-light);
+            border-radius: 0;
+            height: 1px;
+        }
+
+        #s09 {
+            background: var(--days-bg);
+            padding: 42px 0;
+        }
+
+        #s09 .container {
+            background: var(--days-paper);
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+
+        #s09 iframe {
+            filter: grayscale(.75) sepia(.12);
+        }
+
+        #s09 .h4 {
+            color: var(--days-ink);
+            font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+            font-weight: 400;
+        }
+
+        #s09 .form-control,
+        #s09 .form-select {
+            background-color: var(--days-paper);
+            border: 1px solid var(--days-line);
+            border-radius: 0;
+            color: var(--days-ink);
+        }
+
+        #s09 .btn-secondary,
+        #s09 .btn-primary {
+            background: var(--days-ink);
+            border-color: var(--days-ink);
+            border-radius: 0;
+            color: var(--days-paper);
+        }
+
+        #s10 {
+            background: var(--days-paper);
+        }
+
+        #s10>.row {
+            margin: 0;
+        }
+
+        #s10>.row>div:first-child {
+            background-image: url("img/07_banner_living-room_alt.jpg") !important;
+            background-position: center !important;
+        }
+
+        #s10>.row>div:last-child {
+            background-image: url("img/08_banner_bedroom%20(1).jpg") !important;
+        }
+
+        #s10 .text-white {
+            background: rgba(251, 250, 247, .92) !important;
+            color: var(--days-ink) !important;
+        }
+
+        #s10 .badge.text-bg-danger {
+            background: var(--days-accent-light) !important;
+            border-radius: 0;
+            color: var(--days-ink) !important;
+            font-weight: 400;
+        }
+
+        #s10 .btn-outline-danger {
+            border-color: var(--days-ink);
+            border-radius: 0;
+            color: var(--days-ink);
+        }
+
+        #s10 .btn-outline-danger:hover {
+            background: var(--days-ink);
+            color: var(--days-paper);
+        }
+
+        @media (max-width: 767.100px) {
+            #s03 .carousel-item {
+                min-height: 520px;
+            }
+
+            #s04 .about-content {
+                padding: 42px 22px;
+            }
+
+            #s09 {
+                padding: 20px 0;
+            }
+        }
+
+
+        /* WOW 動畫與頁尾排版微調 */
+        #s07 .s07-image,
+        #s07 .s07-content {
+            min-width: 0;
+        }
+
+        #s08 .s08-image {
+            background-image: url("img/06_lifestyle_sunlit-textures.jpg") !important;
+        }
+
+        #s11 {
+            background: var(--days-ink);
+            padding: 26px 0;
+        }
+
+        #s11 .s11-footer-nav {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #s11 .s11-footer-nav .nav-link {
+            color: var(--days-paper);
+            padding: 8px 0;
+            text-decoration: none;
+        }
+
+        #s11 .s11-footer-nav .nav-link:hover {
+            color: var(--days-accent);
+        }
+
+        #s11 .s11-footer-nav .nav-link.disabled {
+            color: rgba(251, 250, 247, .62);
+            opacity: 1;
+        }
+
+        @media (max-width: 767.98px) {
+            #s07 .s07-card {
+                flex-direction: column;
+            }
+
+            #s07 .s07-image {
+                flex-basis: auto;
+                min-height: 260px;
+            }
+
+            #s07 .s07-content {
+                padding: 22px 8px 10px;
+            }
+
+            #s11 .s11-footer-nav {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 8px !important;
+            }
+        }
+    </style>
+    <link href="css/animate.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- s01 社群連結 -->
+    <section class="bg-secondary py-2" id="s01">
+        <div class="container">
+            <div class="text-end">
+                <i class="fa-brands fa-square-facebook text-primary fa-2x"></i>
+                <i class="fa-brands fa-square-x-twitter fa-2x"></i>
+            </div>
+        </div>
+    </section>
+    <!-- s02 選單 navbar -->
+    <section class="bg-dark" id="s02">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">
+                        <i class="fa-solid fa-graduation-cap fa-2x text-warning"></i>
+                    </a>
+                    <button aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"
+                        class="navbar-toggler" data-bs-target="#navbarSupportedContent" data-bs-toggle="collapse"
+                        type="button">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a aria-current="page" class="nav-link active" href="#">
+                                    <i class="fa-solid fa-chalkboard-user text-primary"></i>首頁
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">
+                                    <i class="fa-solid fa-user-graduate text-primary"></i>關於我們
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">課程介紹</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">選物分類</a>
+                            </li>
+                        </ul>
+                        <div>
+                            <button class="btn btn-warning" data-bs-target="#registerModal" data-bs-toggle="modal"><i
+                                    class="fa-solid fa-user-plus"></i>註冊</button>
+                            <button class="btn btn-success" data-bs-target="#loginModal" data-bs-toggle="modal"><i
+                                    class="fa-solid fa-right-to-bracket"></i>登入</button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </section>
+    <!-- registerModal -->
+    <div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" data-bs-backdrop="static"
+        id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header text-bg-warning">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員註冊</h1>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label class="form-label" for="username">帳號</label>
+                                <input class="form-control" id="username" name="" type="text" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="password">密碼</label>
+                                <input class="form-control" id="password" name="" type="password" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="retype-password">確認密碼</label>
+                                <input class="form-control" id="retype-password" name="" type="password" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="email">Email</label>
+                                <input class="form-control" id="email" name="" type="email" />
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="h2">會員守則</div>
+                            <p>一、會員註冊與帳號管理：會員應提供正確且完整的個人資料進行註冊，並妥善保管個人帳號及密碼。若發現帳號遭他人冒用或有任何異常情形，應立即通知本補習班處理。</p>
+                            <p>二、個人資料保護：本補習班重視會員個人資料與隱私權，僅於課程服務、會員管理、活動通知及相關業務所需範圍內蒐集、處理及利用個人資料，並依相關法令規定辦理。</p>
+                            <p>三、會員使用規範：會員不得利用本網站從事任何違法行為、散布不實資訊、惡意攻擊系統或侵害他人權益之行為。如有違反情形，本補習班得視情節暫停或終止會員使用權限。</p>
+                            <p>四、課程與服務說明：本網站所提供之課程資訊、招生公告、活動內容及相關服務，均以補習班最新公告為準。如有課程異動、時間調整或其他相關變更，本補習班將適時公告或通知會員。</p>
+                            <p>五、條款修改與同意：本補習班保留修改會員守則及網站服務內容之權利，修改後將公告於網站。會員於註冊或持續使用本網站服務前，應詳閱並了解相關條款。如有疑問，歡迎透過官方聯絡管道洽詢。
+                            </p>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" id="" name="" type="checkbox" />
+                                <label class="form-check-label" for="">不同意</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex">
+                    <a class="me-auto text-decoration-none" data-bs-target="#loginModal" data-bs-toggle="modal"
+                        href="#">已有帳號，登入去。</a>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">取消</button>
+                    <button class="btn btn-primary" type="button">確認送出</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- loginModal -->
+    <div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" data-bs-backdrop="static"
+        id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header text-bg-success">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員登入</h1>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label" for="username">帳號</label>
+                        <input class="form-control" id="username" name="" type="text" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="password">密碼</label>
+                        <input class="form-control" id="password" name="" type="password" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="me-auto text-decoration-none" data-bs-target="#registerModal" data-bs-toggle="modal"
+                        href="#">還沒有帳號，註冊新帳號。</a>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">取消</button>
+                    <button class="btn btn-primary" type="button">確認送出</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- s03 carousel 幻燈片效果 -->
+    <section id="s03">
+        <div class="carousel slide" data-bs-ride="false" id="carouselExampleCaptions">
+            <div class="carousel-indicators">
+                <button aria-current="true" aria-label="Slide 1" class="active" data-bs-slide-to="0"
+                    data-bs-target="#carouselExampleCaptions" type="button"></button>
+                <button aria-label="Slide 2" data-bs-slide-to="1" data-bs-target="#carouselExampleCaptions"
+                    type="button"></button>
+                <button aria-label="Slide 3" data-bs-slide-to="2" data-bs-target="#carouselExampleCaptions"
+                    type="button"></button>
+            </div>
+            <div class="carousel-inner wow animate__fadeInRight" data-wow-duration="1s" data-wow-iteration="1">
+                <div class="carousel-item bg-img active"
+                    style="background-image: url(img/01_banner_living-room.jpg); height: 88vh;">
+                    <div class="carousel-mask"></div>
+                    <div class="carousel-caption banner-caption">
+                        <div class="banner-subtitle mb-3 wow animate__heartBeat" data-wow-duration="1s"
+                            data-wow-iteration="2">
+                            <i class="fa-solid fa-graduation-cap me-2"></i>
+                            CURATED LIVING｜SOFT FURNISHING
+                        </div>
+                        <h2 class="banner-title mb-4 wow animate__fadeInUp animate__fadeInDown" data-wow-duration="1s"
+                            data-wow-iteration="1">
+                            讓空間回到喜歡的樣子<br />
+                            <span>挑選日常裡的美好細節</span>
+                        </h2>
+                        <p class="banner-description mb-4 wow animate__fadeInUp" data-wow-delay="0.2s"
+                            data-wow-duration="1s" data-wow-iteration="1">
+                            以柔和色彩、自然材質與恰到好處的家具配置，
+                            分享軟裝搭配靈感與生活選物，
+                            從一件單品開始，慢慢整理出理想的居家風景。
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button class="btn banner-btn-primary wow animate__bounce" data-bs-target="#registerModal"
+                                data-bs-toggle="modal" data-wow-duration="1.5s" data-wow-iteration="1">
+                                <i class="fa-solid fa-user-plus me-2"></i>
+                                探索生活選物
+                            </button>
+                            <a class="btn banner-btn-outline" href="#">
+                                瀏覽空間提案
+                                <i class="fa-solid fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item bg-img"
+                    style="background-image: url(img/07_banner_living-room_alt.jpg); height: 88vh;">
+                    <div class="carousel-caption d-none d-md-block" style="background-color: rgba(0, 0, 0, 0.36);">
+                        <h5>用材質，描繪家的溫度</h5>
+                        <p>從織品、家具到燈光與擺飾，挑選適合自己的元素，讓空間自然呈現生活質感。</p>
+                    </div>
+                </div>
+                <div class="carousel-item bg-img"
+                    style="background-image: url('img/08_banner_bedroom.jpg'); height: 88vh;">
+                    <div class="carousel-caption d-none d-md-block" style="background-color: rgba(0, 0, 0, 0.36);">
+                        <h5>為日常挑選一份喜歡</h5>
+                        <p>收藏耐看、實用又有細節的生活物件，讓每個角落都保留自己的喜好與節奏。</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" data-bs-slide="prev" data-bs-target="#carouselExampleCaptions"
+                type="button">
+                <span aria-hidden="true" class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" data-bs-slide="next" data-bs-target="#carouselExampleCaptions"
+                type="button">
+                <span aria-hidden="true" class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+    <!-- s04 counterup 品牌歷程與教學成果 -->
+    <!-- s04 counterup 品牌歷程與教學成果 AI -->
+    <section id="s04">
+        <div class="row g-0">
+            <!-- 左側品牌形象圖片 -->
+            <div class="col-md-4 bg-img about-image wow animate__fadeInLeft"
+                style="background-image: url(img/05_lifestyle_side-table.jpg);">
+                <div class="about-image-mask"></div>
+                <div class="about-image-content">
+                    <i class="fa-solid fa-graduation-cap fa-4x mb-3 wow animate__pulse" data-wow-duration="1s"
+                        data-wow-iteration="1"></i>
+                    <div class="h3 fw-500 wow animate__fadeInRight" data-wow-duration="1s" data-wow-iteration="1">
+                        A HOME, YOUR STORY</div>
+                    <div class="h5 wow animate__fadeInRight" data-wow-duration="1s" data-wow-iteration="1">軟裝設計・生活選物
+                    </div>
+                </div>
+            </div>
+            <!-- 右側品牌介紹 -->
+            <div class="col-md-8 about-content wow animate__fadeInRight" data-wow-duration="1s" data-wow-iteration="1">
+                <div class="about-subtitle mb-3">
+                    <i class="fa-solid fa-circle-info me-2"></i>
+                    ABOUT US — 關於品牌
+                </div>
+                <div class="about-title">
+                    從生活細節出發
+                </div>
+                <div class="about-title mb-4">
+                    風格選品・<span>打造理想日常</span>
+                </div>
+                <div class="about-description">
+                    <p>
+                        我們相信，家的樣子不必一次到位。
+                        從喜歡的色彩、材質與日常習慣出發，
+                        慢慢找到最適合自己的生活風格。
+                    </p>
+                    <p>
+                        精選家具、織品、燈具與居家配件，
+                        留意比例、觸感與色彩之間的平衡，
+                        讓不同物件也能自在地融入同一個空間。
+                    </p>
+                    <p>
+                        以自然、耐看的設計為選品方向，
+                        重視材質、工藝與使用情境，
+                        讓美感不只停留在視覺，也能融入每天的生活。
+                    </p>
+                    <p>
+                        希望透過空間提案與生活選物，
+                        分享讓家更舒服的小事，
+                        陪你把喜歡的日常，一點一點收藏起來。
+                    </p>
+                </div>
+                <!-- 教學成果 -->
+                <div class="row g-3 mt-4">
+                    <!-- 成果01 -->
+                    <div class="col-6 col-lg-3 wow animate__heartBeat" data-wow-duration="2s" data-wow-iteration="1">
+                        <div class="achievement-item">
+                            <i class="fa-solid fa-users achievement-icon"></i>
+                            <div class="achievement-title">
+                                精選生活選物
+                            </div>
+                            <div class="achievement-number">
+                                <span class="counter01">120</span>
+                                <span class="achievement-unit">位</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 成果02 -->
+                    <div class="col-6 col-lg-3 wow animate__heartBeat" data-wow-duration="2s" data-wow-iteration="1">
+                        <div class="achievement-item">
+                            <i class="fa-solid fa-book-open achievement-icon"></i>
+                            <div class="achievement-title">
+                                空間搭配靈感
+                            </div>
+                            <div class="achievement-number">
+                                <span class="counter02">80</span>
+                                <span class="achievement-unit">門</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 成果03 -->
+                    <div class="col-6 col-lg-3 wow animate__heartBeat" data-wow-duration="2s" data-wow-iteration="1">
+                        <div class="achievement-item">
+                            <i class="fa-solid fa-chalkboard-user achievement-icon"></i>
+                            <div class="achievement-title">
+                                質感生活提案
+                            </div>
+                            <div class="achievement-number">
+                                <span class="counter03">35</span>
+                                <span class="achievement-unit">位</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 成果04 -->
+                    <div class="col-6 col-lg-3 wow animate__heartBeat" data-wow-duration="2s" data-wow-iteration="1">
+                        <div class="achievement-item">
+                            <i class="fa-solid fa-award achievement-icon"></i>
+                            <div class="achievement-title">
+                                日常美感提案
+                            </div>
+                            <div class="achievement-number">
+                                <span class="counter04">98</span>
+                                <span class="achievement-unit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- s05 企業精神 -->
+    <!-- <section id="s05" class="bg-info py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    <i class="fa-solid fa-microscope fa-6x text-warning"></i>
+                    <div class="h1 fw-900 my-3 text-success">企業精神標語01</div>
+                    <p>內文產生80個字</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="fa-solid fa-microscope fa-6x text-warning"></i>
+                    <div class="h1 fw-900 my-3 text-success">企業精神標語01</div>
+                    <p>內文產生80個字</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="fa-solid fa-microscope fa-6x text-warning"></i>
+                    <div class="h1 fw-900 my-3 text-success">企業精神標語01</div>
+                    <p>內文產生80個字</p>
+                </div>
+            </div>
+        </div>
+    </section> -->
+    <!-- s05 企業精神 AI01 -->
+    <!-- 補足內文 並配適合的配色，本section為企業精神區塊，為 XX補習班官方網站的某一個section -->
+    <section class="py-5" id="s05" style="background-color:#F0F6FC;">
+        <div class="container">
+            <div class="text-center mb-5 wow animate__fadeIn" data-wow-duration="1s" data-wow-iteration="1">
+                <div class="text-primary fw-bold mb-2">OUR LIVING VALUES</div>
+                <h2 class="fw-bold wow animate__fadeInUp" data-wow-duration="1s" data-wow-iteration="1"
+                    style="color:#183B63;">我們的生活提案</h2>
+                <p class="text-secondary">
+                    以喜歡的材質、溫柔的色彩與實用設計，整理出自在舒適的生活風景。
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <div class="p-4 h-100 bg-white rounded-4 shadow-sm wow animate__fadeIn" data-wow-duration="2s"
+                        data-wow-iteration="1">
+                        <i class="fa-solid fa-graduation-cap fa-4x mb-3" style="color:#F2A541;"></i>
+                        <div class="h2 fw-bold my-3" style="color:#183B63;">材質與質感</div>
+                        <p class="text-secondary lh-lg">
+                            從天然木質、棉麻織品到陶器與金屬細節，挑選觸感舒服、經得起時間的材質，讓空間保有自然且耐看的層次。
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="p-4 h-100 bg-white rounded-4 shadow-sm wow animate__fadeIn" data-wow-duration="2s"
+                        data-wow-iteration="1">
+                        <i class="fa-solid fa-heart fa-4x mb-3" style="color:#F2A541;"></i>
+                        <div class="h2 fw-bold my-3" style="color:#183B63;">日常與機能</div>
+                        <p class="text-secondary lh-lg">
+                            好的選物不只好看，也要符合生活習慣。兼顧美感與收納、尺寸與使用情境，讓每件物品都能在家中找到合適的位置。
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="p-4 h-100 bg-white rounded-4 shadow-sm wow animate__fadeIn" data-wow-duration="2s"
+                        data-wow-iteration="1">
+                        <i class="fa-solid fa-trophy fa-4x mb-3" style="color:#F2A541;"></i>
+                        <div class="h2 fw-bold my-3" style="color:#183B63;">風格與搭配</div>
+                        <p class="text-secondary lh-lg">
+                            透過色彩、比例、光線與物件的搭配，讓不同風格自然融合。從一個角落開始，也能慢慢形成專屬於自己的居家樣貌。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- s06 經營理念 -->
+    <!-- <section id="s06" class="position-relative">
+        <div class="row">
+            <div class="col-md-5 position-absolute top-0 bottom-0 d-none d-md-block"
+                style="background-image: url(img/06_lifestyle_sunlit-textures.jpg);"></div>
+        </div>
+        <div class="container">
+            <div class="row justify-content-end">
+                <div class="col-md-7 py-5">
+                    <div class="h2 fw-900 text-center">讓生活慢慢成形</div>
+                    <p>內文大約300字
+                    </p>
+                    <button class="btn btn-warning">查看更多</button>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="h3">企業精神標題01</div>
+                            <p>內文80字</p>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="h3">企業精神標題02</div>
+                            <p>內文80字</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+    <!-- s06 經營理念AI  -->
+    <section class="position-relative" id="s06">
+        <!-- 左側形象圖片 -->
+        <div class="row g-0">
+            <div class="col-md-5 position-absolute top-0 bottom-0 d-none d-md-block s06-image wow animate__fadeInLeft"
+                data-wow-duration="2s" data-wow-iteration="1">
+            </div>
+        </div>
+        <div class="container">
+            <div class="row justify-content-end">
+                <div class="col-md-7 py-5 s06-content">
+                    <!-- 主標題 -->
+                    <div class="s06-heading text-center mb-4">
+                        <span class="s06-subtitle">OUR DESIGN PHILOSOPHY</span>
+                        <div class="h2 fw-bold s06-title wow animate__fadeInRight" data-wow-duration="2s"
+                            data-wow-iteration="1">創進與進化</div>
+                        <div class="s06-line"></div>
+                    </div>
+                    <!-- 經營理念 -->
+                    <p class="s06-description wow animate__fadeInRight" data-wow-duration="2s" data-wow-iteration="1">
+                        軟裝不只是添購家具與裝飾，更是理解生活需求後的細緻安排。
+                        我們從空間的光線、色彩與材質開始，觀察每個角落的使用方式，
+                        再透過家具、織品、燈具與擺飾，慢慢建立空間的層次。
+                        不追求一時流行，而是選擇能長久陪伴生活的物件，
+                        讓家保有舒適、自然，也保留每個人的個性。
+                        <br /><br />
+                        每個家的樣子都不同，因此我們重視物件之間的比例與關係，
+                        也在意日常使用時是否順手、是否真正符合需求。
+                        從一張沙發、一盞燈，到窗簾與餐桌上的小器物，
+                        讓實用與美感在生活裡取得平衡。
+                        希望每一次提案與選品，都能成為靈感的起點，
+                        陪你把喜歡的生活慢慢實現。
+                    </p>
+                    <!-- 查看更多 -->
+                    <div class="text-center text-md-start mt-4 wow animate__flipInX" data-wow-duration="1s"
+                        data-wow-iteration="1">
+                        <a class="btn s06-btn" href="#">
+                            探索更多
+                            <span>→</span>
+                        </a>
+                    </div>
+                    <!-- 企業精神 -->
+                    <div class="row mt-5 g-4 wow animate__fadeIn" data-wow-duration="3s" data-wow-iteration="1">
+                        <div class="col-md-6">
+                            <div class="s06-card h-100">
+                                <div class="s06-card-number">01</div>
+                                <div class="h4 s06-card-title">
+                                    專業引領・用心陪伴
+                                </div>
+                                <p>
+                                    我們相信好的教育來自專業與關懷的結合。
+                                    透過經驗豐富的師資團隊，掌握每位學生的
+                                    學習狀況與需求，提供適性化的教學引導。
+                                    不只關注成績，更重視學習態度與自信心，
+                                    陪伴學生穩健成長，勇敢迎接每一次挑戰。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="s06-card h-100">
+                                <div class="s06-card-number">02</div>
+                                <div class="h4 s06-card-title">
+                                    創新教學・持續進化
+                                </div>
+                                <p>
+                                    教育需要與時俱進，我們持續探索多元且
+                                    有效的教學方法，結合數位科技與互動式
+                                    學習，提升學生的學習興趣與效率。
+                                    透過定期檢視教學成果與持續優化課程，
+                                    讓每位學生都能找到適合自己的學習節奏，
+                                    培養面對未來的競爭力。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- s07 團隊介紹 -->
+    <!-- <section id="s07">
+        <div class="display-3 text-primary fw-900 text-center my-3">團隊介紹</div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mt-3 d-flex">
+                    <div class="bg-img"
+                        style="background-image: url(img/04_product_paper-pendant.jpg); height: 200px; width: 200px; border-radius: 10%;">
+                    </div>
+                    <div class="ms-4">
+                        <div class="h2 text-danger fw-900 text-center">XXX講師</div>
+                        <p>專業能力介紹，使用條列式....</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3 d-flex">
+                    <div class="bg-img"
+                        style="background-image: url(img/03_product_vase-styling.jpg); height: 200px; width: 200px; border-radius: 10%;">
+                    </div>
+                    <div class="ms-4">
+                        <div class="h2 text-danger fw-900 text-center">專案設計師</div>
+                        <p>專業能力介紹，使用條列式....</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3 d-flex">
+                    <div class="bg-img"
+                        style="background-image: url(img/05_lifestyle_side-table.jpg); height: 200px; width: 200px; border-radius: 10%;">
+                    </div>
+                    <div class="ms-4">
+                        <div class="h2 text-danger fw-900 text-center">專案設計師</div>
+                        <p>專業能力介紹，使用條列式....</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3 d-flex">
+                    <div class="bg-img"
+                        style="background-image: url(img/06_lifestyle_sunlit-textures.jpg); height: 200px; width: 200px; border-radius: 10%;">
+                    </div>
+                    <div class="ms-4">
+                        <div class="h2 text-danger fw-900 text-center">專案設計師</div>
+                        <p>專業能力介紹，使用條列式....</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+    <!-- s07 專業師資與團隊介紹 AI -->
+    <section id="s07">
+        <div class="container">
+            <!-- 區塊標題 -->
+            <div class="s07-heading text-center mb-5">
+                <div class="s07-subtitle wow animate__fadeIn" data-wow-duration="0.9s" data-wow-iteration="1">
+                    OUR CURATED SELECTION
+                </div>
+                <h2 class="s07-title wow animate__fadeInUp" data-wow-duration="0.9s" data-wow-iteration="1">
+                    風格選品・空間搭配
+                </h2>
+                <div class="s07-line"></div>
+                <p class="s07-description mt-4 wow animate__fadeInUp" data-wow-delay="0.15s" data-wow-duration="0.9s"
+                    data-wow-iteration="1">
+                    從家具、燈具、織品到生活器物，
+                    分享不同材質與風格的搭配靈感，
+                    為日常留下舒服而耐看的細節。
+                </p>
+            </div>
+            <!-- 團隊成員 -->
+            <div class="row g-4">
+                <!-- 團隊成員 01 -->
+                <div class="col-lg-6">
+                    <div class="s07-card">
+                        <div class="s07-image wow animate__fadeInLeft" data-wow-delay="0.00s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <div class="bg-img s07-photo"
+                                style="background-image: url(img/04_product_paper-pendant.jpg);">
+                            </div>
+                            <div class="s07-image-label">
+                                FURNITURE
+                            </div>
+                        </div>
+                        <div class="s07-content wow animate__fadeInRight" data-wow-delay="0.08s"
+                            data-wow-duration="0.9s" data-wow-iteration="1">
+                            <div class="s07-role">
+                                <i class="fa-solid fa-chalkboard-user me-2"></i>
+                                SOFA & TEXTILE
+                            </div>
+                            <h3 class="s07-name">
+                                家具與織品
+                            </h3>
+                            <div class="s07-card-line"></div>
+                            <p class="s07-intro">
+                                以舒適比例與耐看材質為選品重點，
+                                為客廳建立放鬆自在的生活核心。
+                            </p>
+                            <ul class="s07-skills">
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    沙發與單椅
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    抱枕與織品
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    客廳搭配提案
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- 團隊成員 02 -->
+                <div class="col-lg-6">
+                    <div class="s07-card">
+                        <div class="s07-image wow animate__fadeInLeft" data-wow-delay="0.12s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <div class="bg-img s07-photo"
+                                style="background-image: url(img/03_product_vase-styling.jpg);">
+                            </div>
+                            <div class="s07-image-label">
+                                LIGHTING
+                            </div>
+                        </div>
+                        <div class="s07-content wow animate__fadeInRight" data-wow-delay="0.20s"
+                            data-wow-duration="0.9s" data-wow-iteration="1">
+                            <div class="s07-role">
+                                <i class="fa-solid fa-pen-ruler me-2"></i>
+                                LIGHT & OBJECTS
+                            </div>
+                            <h3 class="s07-name">
+                                燈具與器物
+                            </h3>
+                            <div class="s07-card-line"></div>
+                            <p class="s07-intro">
+                                以光線與造型營造空間氛圍，
+                                讓燈具與器物成為日常中的視覺焦點。
+                            </p>
+                            <ul class="s07-skills">
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    桌燈與吊燈
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    花器與陶器
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    擺飾與生活小物
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- 團隊成員 03 -->
+                <div class="col-lg-6">
+                    <div class="s07-card">
+                        <div class="s07-image wow animate__fadeInLeft" data-wow-delay="0.24s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <div class="bg-img s07-photo"
+                                style="background-image: url(img/05_lifestyle_side-table.jpg);">
+                            </div>
+                            <div class="s07-image-label">
+                                HOME TEXTILE
+                            </div>
+                        </div>
+                        <div class="s07-content wow animate__fadeInRight" data-wow-delay="0.32s"
+                            data-wow-duration="0.9s" data-wow-iteration="1">
+                            <div class="s07-role">
+                                <i class="fa-solid fa-diagram-project me-2"></i>
+                                TEXTILE & DETAIL
+                            </div>
+                            <h3 class="s07-name">
+                                織品與細節
+                            </h3>
+                            <div class="s07-card-line"></div>
+                            <p class="s07-intro">
+                                透過窗簾、地毯與抱枕的層次搭配，
+                                為空間增添柔軟觸感與溫度。
+                            </p>
+                            <ul class="s07-skills">
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    窗簾與地毯
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    抱枕與床品
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    色彩與材質搭配
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- 團隊成員 04 -->
+                <div class="col-lg-6">
+                    <div class="s07-card">
+                        <div class="s07-image wow animate__fadeInLeft" data-wow-delay="0.36s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <div class="bg-img s07-photo"
+                                style="background-image: url(img/06_lifestyle_sunlit-textures.jpg);">
+                            </div>
+                            <div class="s07-image-label">
+                                LIFESTYLE
+                            </div>
+                        </div>
+                        <div class="s07-content wow animate__fadeInRight" data-wow-delay="0.44s"
+                            data-wow-duration="0.9s" data-wow-iteration="1">
+                            <div class="s07-role">
+                                <i class="fa-solid fa-user-tie me-2"></i>
+                                CAREER CONSULTANT
+                            </div>
+                            <h3 class="s07-name">
+                                生活選物
+                            </h3>
+                            <div class="s07-card-line"></div>
+                            <p class="s07-intro">
+                                挑選兼具實用與美感的日常物件，
+                                讓每個細節都能回應自己的生活習慣。
+                            </p>
+                            <ul class="s07-skills">
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    餐桌與廚房選物
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    收納與整理小物
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    日常風格提案
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- s08 課程方案介紹 -->
+    <!-- <section id="s08" class="position-relative">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-7">
+                    <dl class="row">
+                        <dt class="col-sm-3">課程方案介紹</dt>
+                        <dd class="col-sm-9">A description list is perfect for defining terms.</dd>
+
+                        <dt class="col-sm-3">方案內容</dt>
+                        <dd class="col-sm-9">
+                            <p>Definition for the term.</p>
+                            <p>And some more placeholder definition text.</p>
+                        </dd>
+
+                        <dt class="col-sm-3">價格</dt>
+                        <dd class="col-sm-9">This definition is short, so no extra paragraphs or anything.</dd>
+
+                        <dt class="col-sm-3 text-truncate">Truncated term is truncated</dt>
+                        <dd class="col-sm-9">This can be useful when space is tight. Adds an ellipsis at the end.</dd>
+
+                        <dt class="col-sm-3">Nesting</dt>
+                        <dd class="col-sm-9">
+                            <dl class="row">
+                                <dt class="col-sm-4">Nested definition list</dt>
+                                <dd class="col-sm-8">I heard you like definition lists. Let me put a definition list
+                                    inside your definition list.</dd>
+                            </dl>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-end">
+            <div class="col-md-5 position-absolute top-0 bottom-0 bg-img d-none d-md-block"
+                style="background-image: url(img/07_banner_living-room_alt.jpg);"></div>
+        </div>
+    </section> -->
+    <!-- s08 課程方案介紹 AI -->
+    <section class="position-relative" id="s08">
+        <!-- 右側課程形象圖片 -->
+        <div class="s08-image bg-img" style="background-image: url(img/06_lifestyle_sunlit-textures.jpg);">
+            <div class="s08-image-mask"></div>
+            <div class="s08-image-content wow animate__fadeInUp" data-wow-duration="0.9s" data-wow-iteration="1">
+                <i class="fa-solid fa-graduation-cap fa-4x mb-4"></i>
+                <div class="s08-image-subtitle">
+                    LIVE WITH YOUR OWN STYLE
+                </div>
+                <div class="s08-image-title">
+                    選物打造風格<br />
+                    讓家成為喜歡的模樣
+                </div>
+                <div class="s08-image-line"></div>
+                <p>
+                    從零基礎到專業實戰，<br />
+                    讓每一次學習都成為職涯的新起點。
+                </p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <!-- 左側課程介紹 -->
+                <div class="col-md-7 s08-content">
+                    <!-- 區塊標題 -->
+                    <div class="s08-heading mb-4 wow animate__fadeInUp" data-wow-duration="0.9s" data-wow-iteration="1">
+                        <div class="s08-subtitle">
+                            OUR HOME COLLECTION
+                        </div>
+                        <h2 class="s08-title wow animate__fadeInUp" data-wow-duration="1s" data-wow-iteration="1">
+                            軟裝提案・生活選物
+                        </h2>
+                        <div class="s08-line"></div>
+                    </div>
+                    <!-- 課程介紹文案 -->
+                    <p class="s08-description wow animate__fadeInUp" data-wow-delay="0.1s" data-wow-duration="0.9s"
+                        data-wow-iteration="1">
+                        以自然材質、柔和色調與實用設計為核心，
+                        精選能融入不同居家風格的家具與生活物件，
+                        從單品挑選到整體搭配，
+                        分享空間佈置的靈感與細節，
+                        讓日常在舒服的節奏裡慢慢成形。
+                    </p>
+                    <!-- 課程標籤 -->
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="s08-tag">
+                            <i class="fa-solid fa-fire me-1"></i>
+                            熱門推薦
+                        </span>
+                        <span class="s08-tag">
+                            <i class="fa-solid fa-code me-1"></i>
+                            零基礎適用
+                        </span>
+                        <span class="s08-tag">
+                            <i class="fa-solid fa-briefcase me-1"></i>
+                            就業導向
+                        </span>
+                    </div>
+                    <!-- 課程名稱 -->
+                    <div class="s08-program-name wow animate__fadeInLeft" data-wow-delay="0.15s"
+                        data-wow-duration="0.9s" data-wow-iteration="1">
+                        <i class="fa-solid fa-laptop-code me-2"></i>
+                        日常軟裝搭配選物組
+                    </div>
+                    <!-- 課程詳細資訊 -->
+                    <dl class="row s08-details">
+                        <!-- 課程特色 -->
+                        <dt class="col-sm-3 wow animate__fadeInUp" data-wow-delay="0.00s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <i class="fa-solid fa-star"></i>
+                            課程特色
+                        </dt>
+                        <dd class="col-sm-9 wow animate__fadeInUp" data-wow-delay="0.00s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            以家具、織品、燈具與居家器物搭配為主題，
+                            從色彩與材質開始，建立協調且舒適的居家氛圍。
+                        </dd>
+                        <!-- 適合對象 -->
+                        <dt class="col-sm-3 wow animate__fadeInUp" data-wow-delay="0.08s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <i class="fa-solid fa-users"></i>
+                            適合對象
+                        </dt>
+                        <dd class="col-sm-9 wow animate__fadeInUp" data-wow-delay="0.08s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            正在整理居家空間、喜歡軟裝搭配，
+                            或想為生活增添質感與個人風格的人。
+                        </dd>
+                        <!-- 課程內容 -->
+                        <dt class="col-sm-3 wow animate__fadeInUp" data-wow-delay="0.16s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <i class="fa-solid fa-book-open"></i>
+                            方案內容
+                        </dt>
+                        <dd class="col-sm-9 wow animate__fadeInUp" data-wow-delay="0.16s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <ul class="s08-course-list">
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    家具比例與空間配置
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    色彩計畫與材質搭配
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    燈光層次與情境營造
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    織品、地毯與窗簾選搭
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    花器、陶器與生活器物
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    居家風格提案與陳列練習
+                                </li>
+                            </ul>
+                        </dd>
+                        <!-- 課程時數 -->
+                        <dt class="col-sm-3 wow animate__fadeInUp" data-wow-delay="0.24s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <i class="fa-solid fa-clock"></i>
+                            課程時數
+                        </dt>
+                        <dd class="col-sm-9 wow animate__fadeInUp" data-wow-delay="0.24s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <span class="s08-hours">6</span>
+                            款精選搭配提案
+                        </dd>
+                        <!-- 教學方式 -->
+                        <dt class="col-sm-3 wow animate__fadeInUp" data-wow-delay="0.32s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            教學方式
+                        </dt>
+                        <dd class="col-sm-9 wow animate__fadeInUp" data-wow-delay="0.32s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            從實際居家情境出發，搭配材質樣本與選物示範，
+                            提供容易運用的佈置方向。
+                        </dd>
+                        <!-- 課程資源 -->
+                        <dt class="col-sm-3 wow animate__fadeInUp" data-wow-delay="0.40s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <i class="fa-solid fa-folder-open"></i>
+                            學習資源
+                        </dt>
+                        <dd class="col-sm-9 wow animate__fadeInUp" data-wow-delay="0.40s" data-wow-duration="0.9s"
+                            data-wow-iteration="1">
+                            <dl class="row s08-nested-list">
+                                <dt class="col-sm-4">數位教材</dt>
+                                <dd class="col-sm-8">選品材質與尺寸資訊</dd>
+                                <dt class="col-sm-4">專案輔導</dt>
+                                <dd class="col-sm-8">空間搭配與陳列靈感</dd>
+                                <dt class="col-sm-4">就業服務</dt>
+                                <dd class="col-sm-8">日常風格與居家提案</dd>
+                            </dl>
+                        </dd>
+                    </dl>
+                    <!-- 課程費用與招生按鈕 -->
+                    <div class="s08-price-box wow animate__fadeInUp" data-wow-delay="0.15s" data-wow-duration="0.9s"
+                        data-wow-iteration="1">
+                        <div>
+                            <div class="s08-price-label">
+                                居家選物提案
+                            </div>
+                            <div class="s08-original-price">
+                                精選組合
+                            </div>
+                            <div class="s08-price">
+                                <span>NT$</span>
+
+                                依商品標示
+
+                                <small>元</small>
+                            </div>
+                            <div class="s08-price-note">
+                                <i class="fa-solid fa-circle-info me-1"></i>
+                                商品價格與規格以各品項資訊為準
+                            </div>
+                        </div>
+                        <div class="s08-action">
+                            <button class="btn s08-btn" data-bs-target="#registerModal" data-bs-toggle="modal"
+                                type="button">
+                                <i class="fa-solid fa-user-plus me-2"></i>
+                                立即加入會員
+                                <i class="fa-solid fa-arrow-right ms-2"></i>
+                            </button>
+                            <div class="s08-action-note">
+                                找到適合自己的生活選物
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- s09 地圖和資料收集相關 -->
+    <section id="s09">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-md-6 wow animate__fadeInLeft" data-wow-duration="0.9s" data-wow-iteration="1">
+                    <iframe allowfullscreen="" height="450" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4328.776868047391!2d120.61008126462119!3d24.16987568815514!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693e048d342aa9%3A0x2b6f18a6783fa3b!2z5Yue5YuV6YOo5Yue5YuV5Yqb55m85bGV572y5Lit5b2w5oqV5YiG572y77yI6Ie65Lit6IG36KiT5bGA77yJ!5e0!3m2!1szh-TW!2stw!4v1796023213454!5m2!1szh-TW!2stw"
+                        style="border:0;" width="100%"></iframe>
+                </div>
+                <div class="col-md-6 wow animate__fadeInRight" data-wow-delay="0.15s" data-wow-duration="0.9s"
+                    data-wow-iteration="1">
+                    <div class="h4 fw-900 text-center my-3">選物／搭配諮詢</div>
+                    <div class="mb-3">
+                        <label class="form-label" for="s09-username">聯絡姓名</label>
+                        <input class="form-control" id="s09-username" type="text" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="s09-num">諮詢主題</label>
+                        <input class="form-control" id="s09-num" max="50" min="1" type="number" />
+                    </div>
+                    <div class="mb-3">
+                        <select class="form-select form-select-lg" id="" name="">
+                            <option class="text-center" disabled="" selected="" value="">---請選擇課程---</option>
+                            <option value="跨平台">跨平台</option>
+                            <option value="APP開發">APP開發</option>
+                            <option value="Python程式設計">Python程式設計</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <select class="form-select form-select-lg" id="s09-select-city" name="">
+                            <option class="text-center" disabled="" selected="" value="">---請選擇上課縣市---</option>
+                            <option value="臺中市">臺中市</option>
+                            <option value="臺北市">臺北市</option>
+                            <option value="桃園市">桃園市</option>
+                        </select>
+                    </div>
+                    <div class="text-end mt-5">
+                        <button class="btn btn-secondary">取消</button>
+                        <button class="btn btn-primary">確認</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- s10 徵才區塊 -->
+    <!-- 背景圖片的規定 -->
+    <section id="s10">
+        <div class="row">
+            <!-- 第一張徵才背景圖片 -->
+            <div class="col-md-6 wow animate__fadeInUp" data-wow-delay="0.00s" data-wow-duration="0.9s"
+                data-wow-iteration="1"
+                style="background-image: url(img/02_product_sofa-textiles.jpg); height: 360px; background-size: cover; background-position: -300px 0;">
+                <div class="row justify-content-end">
+                    <div class="col-md-8 text-white m-4 p-4" style="background-color: rgba(0, 0, 0, 0.3);">
+                        <small class="badge text-bg-danger">加入我們</small>
+                        <div class="h3">軟裝搭配企劃</div>
+                        <p>協助空間風格提案、家具與織品搭配，整理選品資訊與陳列方向。</p>
+                        <a class="btn btn-outline-danger" href="#">加入我們</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 bg-img wow animate__fadeInUp" data-wow-delay="0.18s" data-wow-duration="0.9s"
+                data-wow-iteration="1" style="
+        background: url('./img/02_product_sofa-textiles.jpg') center center / cover no-repeat !important;
+        height: 360px;
+    ">
+                <div class="col-md-8 text-white m-4 p-4" style="background-color: rgba(0, 0, 0, 0.3);">
+                    <small class="badge text-bg-danger">加入我們</small>
+                    <div class="h3">生活選物企劃</div>
+                    <p>負責商品企劃、選品介紹與顧客需求整理，分享實用且耐看的居家物件。</p>
+                    <a class="btn btn-outline-danger" href="#">加入我們</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="s11">
+        <div class="container wow animate__fadeIn" data-wow-delay="0.1s" data-wow-duration="0.9s"
+            data-wow-iteration="1">
+            <ul class="nav s11-footer-nav d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <li class="nav-item">
+                    <a class="nav-link disabled fw-900" href="#">IRAY, THESE DAYS — CURATED LIVING</a>
+                </li>
+                <li class="nav-item">
+                    <a aria-current="page" class="nav-link active" href="#">空間提案</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">生活選物</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link disabled fw-900" href="#">台中市工業路一段100號</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/counterup2@2.0.2/dist/index.js"> </script>
+    <script src="js/jquery-4.0.0.js"></script>
+    <script src="js/sweetalert2@11.js"></script>
+    <script>
+        $(function () {
+            //counterup 2
+            const counterUp = window.counterUp.default
+
+            const callback = entries => {
+                entries.forEach(entry => {
+                    const el = entry.target
+                    if (entry.isIntersecting && !el.classList.contains('is-visible')) {
+                        counterUp(el, {
+                            duration: 5000,
+                            delay: 16,
+                        })
+                        el.classList.add('is-visible')
+                    }
+                })
+            }
+
+            const IO = new IntersectionObserver(callback, { threshold: 1 })
+
+            const el01 = document.querySelector('.counter01')
+            IO.observe(el01)
+
+            const el02 = document.querySelector('.counter02')
+            IO.observe(el02)
+
+            const el03 = document.querySelector('.counter03')
+            IO.observe(el03)
+
+            const el04 = document.querySelector('.counter04')
+            IO.observe(el04)
+
+
+
+            //s09 - 縣市選單
+            $.ajax({
+                type: "GET",
+                url: "js/CityCountyData.json",
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+
+                    $("#s09-select-city").empty();
+                    $("#s09-select-city").append(`<option value="" class="text-center" selected disabled>---請選擇上課縣市---</option>`);
+                    data.forEach(function (item) {
+                        let strHTML = `<option value="${item.CityName}">${item.CityName}</option>`;
+                        $("#s09-select-city").append(strHTML);
+                    });
+                },
+                error: function () {
+                    Swal.fire({
+                        title: "連線錯誤",
+                        text: "取得縣市資料錯誤!",
+                        icon: "error"
+                    });
+                }
+            });
+        })
+
+    </script>
+    <script src="js/wow.min.js"></script>
+    <script>
+        new WOW({
+            animateClass: 'animate__animated'
+        }).init();
+    </script>
+</body>
+
+</html>
